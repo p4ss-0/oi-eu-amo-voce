@@ -1,0 +1,393 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    font-family: Georgia, serif;
+    color: #292329;
+    min-height: 100vh;
+}
+
+/* =================================
+   TELA INICIAL
+================================= */
+
+.tela-inicial {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 40px 20px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at center, #fffaff 0%, #ded5e5 100%);
+}
+
+.cabecalho {
+    text-align: center;
+}
+
+.pequena-frase {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #51465a;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #493b50;
+}
+
+.subtitulo {
+    font-size: 13px;
+    font-style: italic;
+    color: #796b80;
+    margin-top: 12px;
+}
+
+/* =================================
+   ENVELOPE
+================================= */
+
+.envelope {
+    width: 340px;
+    height: 220px;
+    position: relative;
+    perspective: 1000px;
+    margin-top: 25px;
+    filter: drop-shadow(0 18px 20px #c8b8d1);
+}
+
+.sombra {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #bca9cc;
+    border-radius: 4px;
+    transform: translateY(12px);
+    filter: blur(18px);
+    opacity: 0.35;
+}
+
+/* FUNDO DO ENVELOPE */
+
+.envelope-fundo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f1e9f7, #ded0eb);
+    border: 1px solid #d2c1df;
+    z-index: 1;
+}
+
+/* =================================
+   PAPEL SAINDO DO ENVELOPE
+================================= */
+
+.folha {
+    position: absolute;
+    width: 88%;
+    height: 185px;
+    left: 6%;
+    top: 12px;
+
+    background: linear-gradient(120deg, #fffaf0, #eee5d8);
+
+    color: #514653;
+    z-index: 2;
+
+    transition: transform 1.5s cubic-bezier(.2,.7,.2,1);
+    box-shadow: 0 0 12px #b9aabe;
+}
+
+.folha-conteudo {
+    padding: 22px;
+    text-align: center;
+}
+
+.folha-conteudo span {
+    font-style: italic;
+    font-size: 17px;
+}
+
+.folha-conteudo p {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #998a9e;
+}
+
+/* =================================
+   CORPO DO ENVELOPE
+================================= */
+
+.envelope-corpo {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(145deg, #e4d6ef, #cbb7dd);
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+/* =================================
+   ABA SUPERIOR DO ENVELOPE
+================================= */
+
+.aba-envelope {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(135deg, #f5edf9, #d9c8e8);
+
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+    transform-origin: top center;
+    transition: transform 0.9s ease;
+
+    z-index: 4;
+}
+
+/* =================================
+   LACRE ROXO
+================================= */
+
+.lacre {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+
+    border: 2px solid #c9b1d4;
+
+    background: radial-gradient(
+        circle,
+        #a27ab3 0%,
+        #684879 75%
+    );
+
+    color: #fff8ff;
+    font-family: Georgia, serif;
+    font-size: 24px;
+
+    left: 50%;
+    top: 57%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 5;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px #b49cbd;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.lacre:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.instrucao {
+    font-size: 12px;
+    font-style: italic;
+    color: #796b80;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   ANIMAÇÃO DO ENVELOPE ABERTO
+================================= */
+
+.envelope.aberto .aba-envelope {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.aberto .lacre {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    pointer-events: none;
+}
+
+.envelope.aberto .folha {
+    transform: translateY(-145px);
+    z-index: 6;
+}
+
+/* =================================
+   BOTÃO LER CARTA
+================================= */
+
+.botao-carta {
+    opacity: 0;
+    pointer-events: none;
+
+    background: transparent;
+    color: #594663;
+
+    border: 1px solid #b7a4c3;
+    padding: 13px 28px;
+
+    font-family: Georgia, serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+
+    transition: opacity 0.7s ease;
+}
+
+.botao-carta.visivel {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.botao-carta:hover,
+.voltar:hover {
+    background: #80658e;
+    color: #ffffff;
+}
+
+/* =================================
+   PÁGINA DA CARTA
+================================= */
+
+.pagina-carta {
+    display: none;
+
+    min-height: 100vh;
+    padding: 60px 20px;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at center, #f4edf7 0%, #c8b9ce 100%);
+}
+
+.pagina-carta.visivel {
+    display: flex;
+}
+
+.papel-carta {
+    width: min(750px, 100%);
+    min-height: 850px;
+
+    padding: 75px 85px;
+
+    color: #38313a;
+
+    background:
+        linear-gradient(
+            rgba(250,245,233,.96),
+            rgba(235,225,210,.98)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(50,50,50,.05) 4px
+        );
+
+    box-shadow: 0 15px 50px #9d8ca3;
+    position: relative;
+}
+
+.papel-carta::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(100,80,100,.25);
+    pointer-events: none;
+}
+
+.data {
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: #96859a;
+    margin-bottom: 65px;
+}
+
+.papel-carta h2 {
+    font-size: 29px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.texto-carta {
+    font-size: 17px;
+    line-height: 2;
+    text-align: justify;
+}
+
+.texto-carta p {
+    margin-bottom: 25px;
+}
+
+.assinatura {
+    margin-top: 70px;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 2;
+}
+
+/* BOTÃO VOLTAR */
+
+.voltar {
+    display: block;
+    margin: 60px auto 0;
+    padding: 12px 22px;
+
+    border: 1px solid #b7a4c3;
+    background: transparent;
+    color: #594663;
+
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .envelope {
+        width: 290px;
+        height: 190px;
+    }
+
+    .papel-carta {
+        padding: 55px 35px;
+    }
+
+    .texto-carta {
+        font-size: 15px;
+    }
+}

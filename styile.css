@@ -1,0 +1,166 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #171717;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* TELA INICIAL */
+
+.tela-inicial {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* TEXTOS */
+
+.pequena-frase {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+h1 {
+    color: #e8e5df;
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+.instrucao {
+    color: #999;
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 340px;
+    height: 220px;
+
+    position: relative;
+
+    perspective: 1000px;
+
+    filter: drop-shadow(0 15px 20px #000);
+}
+
+/* FUNDO DO ENVELOPE */
+
+.envelope-fundo {
+    position: absolute;
+    inset: 0;
+
+    background: #aaa69e;
+}
+
+/* PAPEL DA CARTA */
+
+.folha {
+    width: 90%;
+    height: 180px;
+
+    background: #e6e2d8;
+
+    position: absolute;
+
+    left: 5%;
+    top: 10px;
+
+    display: flex;
+    justify-content: center;
+
+    padding-top: 25px;
+
+    color: #333;
+
+    z-index: 1;
+}
+
+/* CORPO DO ENVELOPE */
+
+.envelope-corpo {
+    position: absolute;
+    inset: 0;
+
+    background: #77736c;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 2;
+}
+
+/* ABA DO ENVELOPE */
+
+.aba-envelope {
+    position: absolute;
+
+    inset: 0;
+
+    background: #969188;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+
+    z-index: 3;
+}
+
+/* LACRE */
+
+.lacre {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+    border: 2px solid #aaa;
+
+    background: #292929;
+
+    color: #e8e5df;
+
+    font-family: Georgia, serif;
+    font-size: 23px;
+
+    left: 50%;
+    top: 55%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 4;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px #222;
+}
